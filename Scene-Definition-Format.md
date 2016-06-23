@@ -30,4 +30,14 @@ Contains a mapping of names to matrices. The names can be used in other places t
 ```
 
 ### `scene` (required)
-Conatins an array of scene nodes. Each scene node is either a geometry node or a volume node.
+Conatins an array of [scene nodes](#Scene-Node-Objects). Each scene node is either a [geometry node](#Geometry-Node) or a [volume node](#Volume-Node).
+
+# Scene Node Objects
+* `name` (required, string): The name of the node.
+* `type` (required, string): Determines the type of the node; `geometry` for geometry nodes, `volume` for volume nodes.
+* `view2d` (optional, bool): Determines whether the node is visible in the 2D view. Default is `true`.
+* `view3d` (optional, bool): Determines whether the node is visible in the 3D view. Default is `true`.
+
+## Geometry Node
+
+## Volume Node
