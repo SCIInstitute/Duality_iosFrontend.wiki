@@ -1,1 +1,1 @@
-Welcome to the Duality_iosFrontend wiki!
+The scene definition format is described [[here|Scene-Definition-Format]].
