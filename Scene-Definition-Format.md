@@ -166,16 +166,16 @@ Example Volume Object:
 ### Vector
 A n-dimensional vector is defined by an n-element JSON array of floats.
 
-## Matrix
+### Matrix
 A n X n-matrix is defined by a n X n-element JSON array of floats.
 
-## Transform
+### Transform
 A transform is _either_ a matrix _or_ a string that was predefined to refer to a [matrix](#matrix) in the [transforms section](#transforms).
 
-## Data Source
+### Data Source
 Either a [static data source](#static-data-source) or a [dynamic data source](#dynamic-data-source).
 
-### Static Data Source
+#### Static Data Source
 * `type` (required, string): Must be `download`.
 * `filename` (required, string): The name of file in the `download` folder of the scene definition.
 
@@ -187,15 +187,15 @@ Static data source example:
 }
 ```
 
-### Dynamic Data Source
+#### Dynamic Data Source
 * `type` (required, string): Must be `python`.
 * `filename` (required, string): The filename of the Python script in the `python` folder of the scene definition.
 * [`variables`](#input-variable-definition) (required): An array of input variable definitions.
 
-#### Input Variable Definition
+##### Input Variable Definition
 Either a [float input variable definition](#float-input-variable-definition) or an [enum input variable definition](#enum-input-variable-definition).
 
-##### Float Input Variable Definition
+###### Float Input Variable Definition
 * `type` (required, string): Must be `float`.
 * `name` (required, string): The name of the variable. The Python script refers to the variable by this name.
 * `label` (optional, string): A more descriptive name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
@@ -204,7 +204,7 @@ Either a [float input variable definition](#float-input-variable-definition) or 
 * `stepSize` (required, float): The amount of increase / decrease when the value is changed in the front end.
 * `defaultValue` (required, float): The initial value of the variable.
 
-##### Enum Input Variable Definition
+###### Enum Input Variable Definition
 * `type` (required, string): Must be `float`.
 * `name` (required, string): The name of the variable. The Python script refers to the variable by this name.
 * `label` (optional, string): A more descriptive name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
