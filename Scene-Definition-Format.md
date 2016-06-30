@@ -66,8 +66,66 @@ Contains a mapping of names to matrices. The names can be used in other places t
 * `slice` (required, float): The initially selected slice.
 
 ## `scene` (required)
-Conatins an array of [scene nodes](#Scene-Node-Objects). Each scene node is either a [geometry node](#Geometry-Node) or a [volume node](#Volume-Node).
+An array of scene objects, where a scene objects is either a [geometry object](#Geometry-Object) or a [volume object](#Volume-Object).
 
-### Geometry Node
+### Geometry Object
+* `name` (required, string): The name of the object.
+* `type` (required, string): Must be `geometry`.
+* `dataset` (required): A geometry dataset.
 
-### Volume Node
+#### Geometry Dataset
+* `source` (required): A data source.
+* `transforms` (optional): An array of transforms which a are initially applied to the object.
+
+### Volume Object
+* `name` (required, string): The name of the object.
+* `type` (required, string): Must be `volume`.
+* `dataset` (required): A volume dataset.
+* `tf` (optional): A transfer function. If no transfer function is specified, a default transfer function is used.
+
+#### Volume Dataset
+* `source` (required): A data source.
+
+#### Transfer Function
+* `source` (required): A data source.
+
+## Common JSON Objects
+### Vector
+A n-dimensional vector is defined by an n-element JSON array of floats.
+
+## Matrix
+A n X n-matrix is defined by a n X n-element JSON array of floats.
+
+## Transform
+A transform is _either_ a matrix _or_ a string that was predefined to refer to a matrix in the [transforms section](#`transforms`).
+
+## Data Source
+Either a static data source or a dynamic data source.
+
+### Static Data Source
+* `type` (required, string): Must be `download`.
+* `filename` (required, string): The name of file in the `download` folder of the scene definition.
+
+### Dynamic Data Source
+* `type` (required, string): Must be `python`.
+* `filename` (required, string): The filename of the Python script in the `python` folder of the scene definition.
+* `variables` (required): An array of input variable definitions.
+
+#### Input Variable Definition
+Either a float input variable definition or a enum input variable definition.
+
+##### Float Input Variable Definition
+* `type` (required, string): Must be `float`.
+* `name` (required, string): Name of the variable. The Python script refers to the variable by this name.
+* `label` (optional, string): A human-readable name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
+* `lowerBound` (required, float): The lower bound of the range of the variable.
+* `upperBound` (required, float): The upper bound of the range of the variable.
+* `stepSize` (required, float): The amount of increase / decrease when the value is changed in the front end.
+* `defaultValue` (required, float): The initial value of the variable.
+
+##### Enum Input Variable Definition
+* `type` (required, string): Must be `float`.
+* `name` (required, string): Name of the variable. The Python script refers to the variable by this name.
+* `label` (optional, string): A human-readable name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
+* `values` (required, array of strings): The set of values that the variable may take.
+* `defaultValue` (required, string): The initial value of the variable.
