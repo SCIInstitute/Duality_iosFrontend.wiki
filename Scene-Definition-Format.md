@@ -2,16 +2,18 @@
 ### `metadata` (required)
 * `name` (required, string): The name of the scene which is displayed to the user in the scene selection dialog.
 * `description` (required, string): A description of the content of the scene which is displayed to the user in the scene selection dialog.
+* `url`(optional, string): URL of a website for the in in-app WebView.
 
 ```
 "metadata":
 {
     "name": "example",
     "description": "An example scene"
+
 }
 ```
 
-### `transforms` (optional)
+### `transforms` (JSON object, optional)
 Contains a mapping of names to matrices. The names can be used in other places to refer to these predefined matrices.
 ```
 "transforms":
@@ -28,6 +30,16 @@ Contains a mapping of names to matrices. The names can be used in other places t
 		 0, 0, 0, 1]
 }
 ```
+### `initialView` (JSON object, optional)
+* `3d` (JSON object, optional): The initial 3d view.
+** `translation` (JSON array, required): The initial camera position.
+** `rotation` (transform, required): The initial camera rotation.
+* `2d` (JSON object, optional): The initial 2d view.
+** `translation` (JSON array, required): The initial positioning of the scene.
+** `rotation` (float, required): The initial rotation angle of the scene.
+** `zoom` (float, required): The initial zoom factor.
+** `axis` (string, required): The initially selected view axis. Valid values are: 'x', 'y', 'z'.
+** `slice` (float, reuiqred): The initially selected slice.
 
 ### `scene` (required)
 Conatins an array of [scene nodes](#Scene-Node-Objects). Each scene node is either a [geometry node](#Geometry-Node) or a [volume node](#Volume-Node).
