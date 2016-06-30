@@ -52,6 +52,7 @@ Example:
 }
 ```
 ## `initialView`
+Configures the initial camera setup and parameter selection in the 3d- and 2d-view.
 * [`3d`](#3d) (optional): The initial 3d view.
 * [`2d`](#2d) (optional): The initial 2d view.
 
