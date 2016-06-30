@@ -24,6 +24,7 @@ A scene consists of the following top-level JSON objects:
 * `description` (required, string): A description of the content of the scene which is displayed to the user in the scene selection dialog.
 * `url`(optional, string): URL of a website for the in in-app WebView.
 
+Example:
 ```
 "metadata":
 {
@@ -35,6 +36,8 @@ A scene consists of the following top-level JSON objects:
 
 ## `transforms`
 Contains a mapping of names to [matrices](#Matrix). The names can be used in other places to refer to these predefined matrices.
+
+Example:
 ```
 "transforms":
 {
@@ -65,7 +68,27 @@ Contains a mapping of names to [matrices](#Matrix). The names can be used in oth
 * `axis` (required, string): The initially selected view axis. Valid values are: `x`, `y`, `z`.
 * `slice` (required, float): The initially selected slice.
 
-## `scene` (required)
+Example:
+```
+"initialView":
+{
+	"3d":
+	{
+		"translation": [ 0.0, 0.0, -3.0 ],
+		"rotation": "identity"
+	},
+	"2d":
+	{
+		"translation": [ 0.0, 0.0 ],
+		"rotation": 90.0,
+		"zoom": 0.5,
+		"axis": "y",
+		"slice": 0.2
+	}
+}
+```
+
+## `scene`
 An array of scene objects, where a scene objects is either a [geometry object](#Geometry-Object) or a [volume object](#Volume-Object).
 
 ### Geometry Object
@@ -76,6 +99,30 @@ An array of scene objects, where a scene objects is either a [geometry object](#
 #### Geometry Dataset
 * `source` (required): A data source.
 * `transforms` (optional): An array of transforms which a are initially applied to the object.
+
+Example geometry object:
+```
+{
+	"name": "geometry example",
+	"type": "geometry",
+	"dataset":
+	{
+		"source":
+		{
+			"type": "download",
+			"filename": "Pallidus.g3d"
+		},
+		"transforms":
+		[
+        	[1, 0, 0, 0,
+	         0, 1, 0, 0,
+		     0, 0, 1, 0,
+		     0, 0, 0, 1],
+		     "scale"
+		]
+	}
+}
+```
 
 ### Volume Object
 * `name` (required, string): The name of the object.
@@ -88,6 +135,31 @@ An array of scene objects, where a scene objects is either a [geometry object](#
 
 #### Transfer Function
 * [`source`](#Data-Source) (required): A data source.
+
+Example Volume Object:
+```
+{
+	"name": "volume example",
+	"type": "volume",
+	"dataset":
+	{
+		"source":
+		{
+			"type": "download",
+			"filename": "vol.i3m"
+		}
+	},
+	"tf":
+	{
+		"source":
+		{
+			"type": "download",
+			"filename": "vol.i3m.1dt"
+		}
+	}
+}
+
+```
 
 ## Common JSON Objects
 ### Vector
@@ -106,6 +178,14 @@ Either a [static data source](#Static-Data-Source) or a [dynamic data source](#D
 * `type` (required, string): Must be `download`.
 * `filename` (required, string): The name of file in the `download` folder of the scene definition.
 
+Static data source example:
+```
+{
+	"type": "download",
+	"filename": "geo.g3d"
+}
+```
+
 ### Dynamic Data Source
 * `type` (required, string): Must be `python`.
 * `filename` (required, string): The filename of the Python script in the `python` folder of the scene definition.
@@ -116,8 +196,8 @@ Either a [float input variable definition](#Float-Input-Variable-Definition) or 
 
 ##### Float Input Variable Definition
 * `type` (required, string): Must be `float`.
-* `name` (required, string): Name of the variable. The Python script refers to the variable by this name.
-* `label` (optional, string): A human-readable name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
+* `name` (required, string): The name of the variable. The Python script refers to the variable by this name.
+* `label` (optional, string): A more descriptive name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
 * `lowerBound` (required, float): The lower bound of the range of the variable.
 * `upperBound` (required, float): The upper bound of the range of the variable.
 * `stepSize` (required, float): The amount of increase / decrease when the value is changed in the front end.
@@ -125,7 +205,34 @@ Either a [float input variable definition](#Float-Input-Variable-Definition) or 
 
 ##### Enum Input Variable Definition
 * `type` (required, string): Must be `float`.
-* `name` (required, string): Name of the variable. The Python script refers to the variable by this name.
-* `label` (optional, string): A human-readable name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
+* `name` (required, string): The name of the variable. The Python script refers to the variable by this name.
+* `label` (optional, string): A more descriptive name for the variable which is displayed in the front end. If no label is specified, the `name` will be displayed.
 * `values` (required, array of strings): The set of values that the variable may take.
 * `defaultValue` (required, string): The initial value of the variable.
+
+Dynamic data source example:
+```
+{
+	"type": "python",
+	"filename": "gen.py",
+	"variables":
+	[
+		{
+			"type": "float",
+			"name": "floatVar",
+			"label": "float variable example",
+			"lowerBound": 1,
+			"upperBound": 10,
+			"stepSize": 1,
+			"defaultValue": 1
+		},
+		{
+			"type": "enum",
+			"name": "enumVar",
+			"label": "enum variable example",
+			"values": [ "red", "green", "blue" ],
+			"defaultValue": "green"
+		}
+	]
+}
+```
