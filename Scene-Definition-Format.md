@@ -22,15 +22,13 @@ A scene consists of the following top-level JSON objects:
 ## `metadata`
 * `name` (required, string): The name of the scene which is displayed to the user in the scene selection dialog. 
 * `description` (required, string): A description of the content of the scene which is displayed to the user in the scene selection dialog.
-* `url`(optional, string): URL of a website for the in in-app WebView.
 
 Example:
 ```
 "metadata":
 {
     "name": "example",
-    "description": "An example scene",
-    "url": "http://sci.utah.edu"
+    "description": "An example scene"
 }
 ```
 
