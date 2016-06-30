@@ -14,10 +14,10 @@ ExampleScene
 ```  
 # JSON Format
 A scene consists of the following top-level JSON objects:
-* `metadata` (required)
-* `transforms` (optional)
-* `initialView` (optional)
-* `scene` (required)
+* [`metadata`](#metadata) (required)
+* [`transforms`](#transforms) (optional)
+* [`initialView`](#transforms) (optional)
+* [`scene`](#scene) (required)
 
 ## `metadata`
 * `name` (required, string): The name of the scene which is displayed to the user in the scene selection dialog. 
@@ -34,7 +34,7 @@ A scene consists of the following top-level JSON objects:
 ```
 
 ## `transforms`
-Contains a mapping of names to matrices. The names can be used in other places to refer to these predefined matrices.
+Contains a mapping of names to [matrices](#Matrix). The names can be used in other places to refer to these predefined matrices.
 ```
 "transforms":
 {
@@ -51,18 +51,18 @@ Contains a mapping of names to matrices. The names can be used in other places t
 }
 ```
 ## `initialView`
-* `3d` (optional): The initial 3d view.
-* `2d` (optional): The initial 2d view.
+* [`3d`](#3d) (optional): The initial 3d view.
+* [`2d`](#2d) (optional): The initial 2d view.
 
 ### `3d`
-* `translation` (required, 3d vector): The initial camera position.
-* `rotation` (required, transform): The initial camera rotation.
+* `translation` (required, [3d vector](#Vector)): The initial camera position.
+* `rotation` (required, [transform](#transform)): The initial camera rotation.
 
 ### `2d`
-* `translation` (required, 2d vector): The initial positioning of the scene.
+* `translation` (required, [2d vector](#Vector)): The initial positioning of the scene.
 * `rotation` (required, float): The initial rotation angle of the scene.
 * `zoom` (required, float): The initial zoom factor.
-* `axis` (required, string): The initially selected view axis. Valid values are: 'x', 'y', 'z'.
+* `axis` (required, string): The initially selected view axis. Valid values are: `x`, `y`, `z`.
 * `slice` (required, float): The initially selected slice.
 
 ## `scene` (required)
@@ -71,7 +71,7 @@ An array of scene objects, where a scene objects is either a [geometry object](#
 ### Geometry Object
 * `name` (required, string): The name of the object.
 * `type` (required, string): Must be `geometry`.
-* `dataset` (required): A geometry dataset.
+* [`dataset`](#Geometry-Dataset) (required): A geometry dataset.
 
 #### Geometry Dataset
 * `source` (required): A data source.
@@ -80,14 +80,14 @@ An array of scene objects, where a scene objects is either a [geometry object](#
 ### Volume Object
 * `name` (required, string): The name of the object.
 * `type` (required, string): Must be `volume`.
-* `dataset` (required): A volume dataset.
-* `tf` (optional): A transfer function. If no transfer function is specified, a default transfer function is used.
+* [`dataset`](#Volume-Dataset) (required): A volume dataset.
+* [`tf`](#Transfer-Function) (optional): A transfer function. If no transfer function is specified, a default transfer function is used.
 
 #### Volume Dataset
-* `source` (required): A data source.
+* [`source`](#Data-Source) (required): A data source.
 
 #### Transfer Function
-* `source` (required): A data source.
+* [`source`](#Data-Source) (required): A data source.
 
 ## Common JSON Objects
 ### Vector
@@ -97,10 +97,10 @@ A n-dimensional vector is defined by an n-element JSON array of floats.
 A n X n-matrix is defined by a n X n-element JSON array of floats.
 
 ## Transform
-A transform is _either_ a matrix _or_ a string that was predefined to refer to a matrix in the [transforms section](#`transforms`).
+A transform is _either_ a matrix _or_ a string that was predefined to refer to a [matrix](#Matrix) in the [transforms section](#`transforms`).
 
 ## Data Source
-Either a static data source or a dynamic data source.
+Either a [static data source](#Static-Data-Source) or a [dynamic data source](#Dynamic-Data-Source).
 
 ### Static Data Source
 * `type` (required, string): Must be `download`.
@@ -109,10 +109,10 @@ Either a static data source or a dynamic data source.
 ### Dynamic Data Source
 * `type` (required, string): Must be `python`.
 * `filename` (required, string): The filename of the Python script in the `python` folder of the scene definition.
-* `variables` (required): An array of input variable definitions.
+* [`variables`](#Input-Variable-Definition) (required): An array of input variable definitions.
 
 #### Input Variable Definition
-Either a float input variable definition or a enum input variable definition.
+Either a [float input variable definition](#Float-Input-Variable-Definition) or an [enum input variable definition](#Enum-Input-Variable-Definition).
 
 ##### Float Input Variable Definition
 * `type` (required, string): Must be `float`.
