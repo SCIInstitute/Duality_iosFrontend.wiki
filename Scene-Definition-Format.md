@@ -98,7 +98,7 @@ Duality relies on the concept of separating _data_ from _data sources_. Data (e.
 * [`dataset`](#geometry-dataset) (required): A geometry dataset.
 
 #### Geometry Dataset
-* `source` (required): A data source.
+* [`source`](#data-source) (required): A data source.
 * `transforms` (optional): An array of [transforms](#transform) which a are initially applied to the object.
 
 Example geometry object:
