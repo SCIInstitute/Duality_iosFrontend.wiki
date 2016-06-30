@@ -167,7 +167,7 @@ Example Volume Object:
 A n-dimensional vector is defined by an n-element JSON array of floats.
 
 ### Matrix
-A n X n-matrix is defined by a n X n-element JSON array of floats.
+A n X n-matrix is defined by an n X n-element JSON array of floats.
 
 ### Transform
 A transform is _either_ a matrix _or_ a string that was predefined to refer to a [matrix](#matrix) in the [transforms section](#transforms).
