@@ -1,6 +1,26 @@
-# Top-level JSON objects
-### `metadata` (required)
-* `name` (required, string): The name of the scene which is displayed to the user in the scene selection dialog.
+# Scene Definitions
+A scene definition is a folder that contains all the necessary data to display a scene. The folder must contain a JSON file named `scene.json` which defines, among other things, the (static and dynamic) objects that make up the scene. If there are static objects in the scene, the folder must contain a subfolder named `download` which contains the static data files. If there are dynamic objects in the scene, the folder must contain a subfolder named `python` which contains the Python scripts for generating the dynamic objects. **Note**: Currently the name of the scene definition folder must eqaul the name of the scene as defined in the metadata-section of the JSON file (this might be changed in the future).
+
+Example layout of a scene definition:
+```
+ExampleScene
+    scene.json
+    download
+        geoObject.g3d
+        volObject.i3m
+    python
+        genScript1.py
+        genScript2.py
+```  
+# JSON Format
+A scene consists of the following top-level JSON objects:
+* `metadata` (required)
+* `transforms` (optional)
+* `initialView` (optional)
+* `scene` (required)
+
+## `metadata`
+* `name` (required, string): The name of the scene which is displayed to the user in the scene selection dialog. 
 * `description` (required, string): A description of the content of the scene which is displayed to the user in the scene selection dialog.
 * `url`(optional, string): URL of a website for the in in-app WebView.
 
@@ -8,12 +28,12 @@
 "metadata":
 {
     "name": "example",
-    "description": "An example scene"
-
+    "description": "An example scene",
+    "url": "http://sci.utah.edu"
 }
 ```
 
-### `transforms` (JSON object, optional)
+## `transforms`
 Contains a mapping of names to matrices. The names can be used in other places to refer to these predefined matrices.
 ```
 "transforms":
@@ -30,26 +50,24 @@ Contains a mapping of names to matrices. The names can be used in other places t
 		 0, 0, 0, 1]
 }
 ```
-### `initialView` (JSON object, optional)
-* `3d` (JSON object, optional): The initial 3d view.
-** `translation` (JSON array, required): The initial camera position.
-** `rotation` (transform, required): The initial camera rotation.
-* `2d` (JSON object, optional): The initial 2d view.
-** `translation` (JSON array, required): The initial positioning of the scene.
-** `rotation` (float, required): The initial rotation angle of the scene.
-** `zoom` (float, required): The initial zoom factor.
-** `axis` (string, required): The initially selected view axis. Valid values are: 'x', 'y', 'z'.
-** `slice` (float, reuiqred): The initially selected slice.
+## `initialView`
+* `3d` (optional): The initial 3d view.
+* `2d` (optional): The initial 2d view.
 
-### `scene` (required)
+### `3d`
+* `translation` (required, 3d vector): The initial camera position.
+* `rotation` (required, transform): The initial camera rotation.
+
+### `2d`
+* `translation` (required, 2d vector): The initial positioning of the scene.
+* `rotation` (required, float): The initial rotation angle of the scene.
+* `zoom` (required, float): The initial zoom factor.
+* `axis` (required, string): The initially selected view axis. Valid values are: 'x', 'y', 'z'.
+* `slice` (required, float): The initially selected slice.
+
+## `scene` (required)
 Conatins an array of [scene nodes](#Scene-Node-Objects). Each scene node is either a [geometry node](#Geometry-Node) or a [volume node](#Volume-Node).
 
-# Scene Node Objects
-* `name` (required, string): The name of the node.
-* `type` (required, string): Determines the type of the node; `geometry` for geometry nodes, `volume` for volume nodes.
-* `view2d` (optional, bool): Determines whether the node is visible in the 2D view. Default is `true`.
-* `view3d` (optional, bool): Determines whether the node is visible in the 3D view. Default is `true`.
+### Geometry Node
 
-## Geometry Node
-
-## Volume Node
+### Volume Node
