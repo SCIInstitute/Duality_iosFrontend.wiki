@@ -15,6 +15,7 @@ ExampleScene
 # JSON Format
 A scene consists of the following top-level JSON objects:
 * [`metadata`](#metadata) (required)
+* `webViewURL` (optional, string): URL of a website to display in the in-app webbrowser
 * [`transforms`](#transforms) (optional)
 * [`initialView`](#initialview) (optional)
 * [`scene`](#scene) (required)
