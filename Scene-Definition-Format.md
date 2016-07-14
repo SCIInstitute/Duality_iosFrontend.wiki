@@ -101,7 +101,7 @@ Duality relies on the concept of separating _data_ from _data sources_. Data (e.
 #### Geometry Dataset
 * [`source`](#data-source) (required): A data source.
 * `transforms` (optional): An array of [transforms](#transform) which a are initially applied to the object.
-* `color` (optional): A [color](#color) which is applied to the object. If the dataset already contains color data, the data is overridden.
+* `color` (optional): A [color](#color) which is globally applied to the object. If the dataset already contains color data, the data is overridden.
 
 Example geometry object:
 ```
@@ -122,7 +122,8 @@ Example geometry object:
 		     0, 0, 1, 0,
 		     0, 0, 0, 1],
 		     "scale"
-		]
+		],
+        "color": [ 1.0, 0.0, 0.0, 0.7 ]
 	}
 }
 ```
