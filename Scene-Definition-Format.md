@@ -101,6 +101,7 @@ Duality relies on the concept of separating _data_ from _data sources_. Data (e.
 #### Geometry Dataset
 * [`source`](#data-source) (required): A data source.
 * `transforms` (optional): An array of [transforms](#transform) which a are initially applied to the object.
+* `color` (optional): A [color](#color) which is applied to the object. If the dataset already contains color data, the data is overridden.
 
 Example geometry object:
 ```
@@ -172,6 +173,9 @@ A n X n-matrix is defined by an n X n-element JSON array of floats.
 
 ### Transform
 A transform is _either_ a matrix _or_ a string that was predefined to refer to a [matrix](#matrix) in the [transforms section](#transforms).
+
+### Color
+A color is defined by a 4-element JSON array of floats corresponding to the RGBA-values of the color.
 
 ### Data Source
 Either a [static data source](#static-data-source) or a [dynamic data source](#dynamic-data-source).
