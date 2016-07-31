@@ -4,7 +4,7 @@ The iOS front end consists of four tabs. Switch between tabs by using the tab ba
 Displays the currently selected scene in 3d. Drag with one finger to rotate the scene and with two fingers to move the scene. Pinch to zoom. If the scene contains dynamically generated objects, the parameters can be manipulated by using the stepper widgets on the left side of the screen. Tap the name of an object to collapse / expand the object's list of parameters. Use the switch to the right of the object name to temporarily disable updating of the object when parameters are manipulated.
 
 ## 2D view
-Displays the currently selected scene in 3d. Drag with one finger to move the scene. Rotate with two fingers to rotate the scene. Pinch to zoom. Use the slider on the right side of the screen to change the depth / the selected slice. The currently selected depth / slice is shown in the besides the slider. Use the button in the upper right section of the screen to change the cut axis. Changing parameters for generated objects works exactly as in the 3D view.
+Displays the currently selected scene in 3d. Drag with one finger to move the scene. Rotate with two fingers to rotate the scene. Pinch to zoom. Use the slider on the right side of the screen to change the depth / the selected slice. The currently selected depth / slice is shown in the besides the slider. Use the button in the upper right section of the screen to change the cut plane. Changing parameters for generated objects works exactly as in the 3D view.
 
 ## Select Scene
 Displays the scenes which are provided by the server. Select a scene and switch to the 3D or 2D view to load the scene.
